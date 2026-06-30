@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Cart</title>
+</head>
+<body>
+    <h1>Your Cart</h1>
+    <div th:if="${cartItems.empty}">
+        <p>Your cart is empty.</p>
+    </div>
+    <div th:unless="${cartItems.empty}">
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="item : ${cartItems}">
+                    <td th:text="${item.product.name}"></td>
+                    <td th:text="${item.product.price}"></td>
+                    <td>
+                        <form th:action="@{/user/cart/update}" method="post" style="display:inline;">
+                            <input type="hidden" name="productId" th:value="${item.product.id}">
+                            <input type="number" name="quantity" th:value="${item.quantity}" min="1">
+                            <button type="submit">Update</button>
+                        </form>
+                    </td>
+                    <td th:text="${item.product.price * item.quantity}"></td>
+                    <td>
+                        <form th:action="@{/user/cart/remove}" method="post" style="display:inline;">
+                            <input type="hidden" name="productId" th:value="${item.product.id}">
+                            <button type="submit">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <br>
+        <form th:action="@{/user/orders}" method="post">
+            <button type="submit">Place Order</button>
+        </form>
+    </div>
+    <br>
+    <a th:href="@{/user/products}">Continue Shopping</a> |
+    <a th:href="@{/}">Back to Home</a>
+</body>
+</html>

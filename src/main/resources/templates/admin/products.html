@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin - Products</title>
+</head>
+<body>
+    <h1>Manage Products</h1>
+    <a th:href="@{/admin/products/new}">Add New Product</a>
+    <br><br>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="product : ${products}">
+                <td th:text="${product.id}"></td>
+                <td th:text="${product.name}"></td>
+                <td th:text="${product.description}"></td>
+                <td th:text="${product.price}"></td>
+                <td th:text="${product.quantity}"></td>
+                <td th:text="${product.enabled} ? 'Enabled' : 'Disabled'"></td>
+                <td>
+                    <a th:href="@{/admin/products/{id}/edit(id=${product.id})}">Edit</a>
+                    <form th:action="@{/admin/products/{id}/toggle(id=${product.id})}" method="post" style="display:inline;">
+                        <input type="hidden" name="enabled" th:value="${!product.enabled}">
+                        <button type="submit" th:text="${product.enabled} ? 'Disable' : 'Enable'"></button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <br>
+    <a th:href="@{/}">Back to Home</a>
+</body>
+</html>

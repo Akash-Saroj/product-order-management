@@ -1,0 +1,1 @@
+INSERT INTO users (username, password, email, role) VALUES ('admin', '$2b$10$70R.DaQ7we7r99jFLdVCueyvBWdE6Afx46ENC9vW1OcR3CprQroWe', 'admin@example.com', 'ADMIN');

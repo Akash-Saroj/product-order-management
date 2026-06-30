@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+<head>
+    <title>Home</title>
+</head>
+<body>
+    <h1>Welcome to Product & Order Management</h1>
+    <div sec:authorize="isAuthenticated()">
+        <p>Hello, <span sec:authentication="name"></span>!</p>
+        <a th:href="@{/user/products}">View Products</a> |
+        <a th:href="@{/user/cart}">View Cart</a> |
+        <a th:href="@{/user/orders}">View Orders</a>
+        <div sec:authorize="hasRole('ADMIN')">
+            <br>
+            <a th:href="@{/admin/products}">Admin - Manage Products</a>
+        </div>
+        <br>
+        <form th:action="@{/logout}" method="post">
+            <button type="submit">Logout</button>
+        </form>
+    </div>
+    <div sec:authorize="!isAuthenticated()">
+        <a th:href="@{/login}">Login</a> |
+        <a th:href="@{/register}">Register</a>
+    </div>
+</body>
+</html>
